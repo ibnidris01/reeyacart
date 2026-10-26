@@ -1,0 +1,111 @@
+.profile-page h1 { margin: 0 0 4px; font-size: 26px; }
+.profile-page .sub { color: #6b7a72; margin: 0 0 24px; font-size: 15px; }
+
+.profile-form { max-width: 640px; }
+
+.card-section {
+  background: #fff;
+  border: 1px solid #e8ece9;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.card-section h2 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7a72;
+  margin: 0 0 18px;
+}
+
+.field { margin-bottom: 18px; }
+.field:last-child { margin-bottom: 0; }
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #e8ece9;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+  outline: none;
+  color: #14261c;
+  resize: vertical;
+}
+.field input:focus,
+.field textarea:focus {
+  border-color: #14804a;
+  box-shadow: 0 0 0 3px rgba(20,128,74,0.12);
+}
+.field input:disabled {
+  background: #f4f7f4;
+  color: #6b7a72;
+  cursor: not-allowed;
+}
+.hint {
+  font-size: 12px;
+  color: #6b7a72;
+  margin: 6px 0 0;
+}
+
+.loc-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.btn-secondary {
+  background: #14804a;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.btn-secondary:hover:not(:disabled) { background: #0d5c34; }
+.btn-secondary:disabled { opacity: 0.7; cursor: wait; }
+.btn-ghost {
+  background: transparent;
+  color: #6b7a72;
+  border: 1px solid #e8ece9;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.btn-ghost:hover { color: #b91c1c; border-color: #fecaca; }
+
+.loc-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.loc-info strong { color: #166534; }
+.loc-info span { color: #14261c; font-variant-numeric: tabular-nums; font-size: 12px; }
+.loc-info a { color: #14804a; font-weight: 600; font-size: 13px; }
+
+.error-text { color: #b91c1c; font-size: 13px; margin: 6px 0 0; }
+
+.actions { display: flex; justify-content: flex-end; }
+
+.alert.success {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+@media (max-width: 640px) {
+  .profile-page h1 { font-size: 22px; }
+  .card-section { padding: 18px; border-radius: 12px; }
+  .field input, .field textarea { font-size: 16px; }
+  .loc-row { flex-direction: column; }
+  .loc-row button { width: 100%; justify-content: center; }
+}
