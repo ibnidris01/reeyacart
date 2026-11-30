@@ -357,6 +357,6 @@ function ProductModal({ product, categories, onClose, onSaved, error, setError }
           </button>
         </div>
       </form>
-    </div>
+    </div>hhh
   );
 }
