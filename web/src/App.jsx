@@ -8,7 +8,7 @@ import Checkout from './pages/Checkout';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import MyOrders from './pages/MyOrders';
-import Profile from './pages/Profile';
+import Profile from './pages/profile';
 import Dashboard from './pages/Admin/Dashboard';
 import AdminLogin from './pages/Admin/AdminLogin';
 import { AuthProvider, useAuth } from './context/AuthContext';
