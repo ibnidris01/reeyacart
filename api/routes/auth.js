@@ -126,7 +126,8 @@ router.post('/verify-email', (req, res) => {
 
   db.transaction(() => {
     db.prepare('UPDATE users SET email_verified = 1 WHERE id = ?').run(row.user_id);
-    db.prepare('UPDATE verification_tokens SET used_at = datetime("now") WHERE id = ?').run(row.id);
+    // FIXED QUOTE HERE
+    db.prepare("UPDATE verification_tokens SET used_at = datetime('now') WHERE id = ?").run(row.id);
   })();
 
   res.json({ message: 'Email verified. You can now log in.' });
@@ -172,16 +173,6 @@ router.post('/login', async (req, res, next) => {
 
     const ok = await bcrypt.compare(password, user.password_hash);
     if (!ok) return res.status(401).json({ error: 'Invalid credentials' });
-
-    // NOTE: Email verification is currently NOT required to log in.
-    // When you're ready to enforce it, uncomment these lines:
-    //
-    // if (!user.email_verified && user.role !== 'admin') {
-    //   return res.status(403).json({
-    //     error: 'Please verify your email first.',
-    //     code: 'EMAIL_NOT_VERIFIED',
-    //   });
-    // }
 
     const token = signToken(user);
     res.json({ token, user: publicUser(user) });
@@ -333,7 +324,8 @@ router.post('/reset-password', async (req, res, next) => {
 
     db.transaction(() => {
       db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(newHash, row.user_id);
-      db.prepare('UPDATE verification_tokens SET used_at = datetime("now") WHERE id = ?').run(row.id);
+      // FIXED QUOTE HERE
+      db.prepare("UPDATE verification_tokens SET used_at = datetime('now') WHERE id = ?").run(row.id);
     })();
 
     res.json({ message: 'Password updated. You can now log in.' });
