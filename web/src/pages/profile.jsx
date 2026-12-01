@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import './profile.css';
 
-export default function Profile() {
+export default function profile() {
   const { user, updateProfile } = useAuth();
 
   const [form, setForm] = useState({
