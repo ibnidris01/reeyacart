@@ -2,9 +2,9 @@
   "name": "api",
   "version": "1.0.0",
   "main": "server.js",
-  "scripts": {
+    "scripts": {
     "dev": "nodemon server.js",
-    "start": "npm run db:init && node migrate-email.js && node migrate-location.js && node server.js",
+    "start": "node db/init.js && node server.js",
     "db:init": "node db/init.js"
   },
   "dependencies": {
