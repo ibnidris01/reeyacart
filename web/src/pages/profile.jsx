@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import './Profile.css';
+import './profile.css';
 
 export default function Profile() {
   const { user, updateProfile } = useAuth();

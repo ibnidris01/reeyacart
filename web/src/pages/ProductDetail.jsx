@@ -4,7 +4,7 @@ import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { naira } from '../utils/format';
-import './Shop.css';
+import './shop.css';
 
 export default function ProductDetail() {
   const { id } = useParams();
