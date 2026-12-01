@@ -9,7 +9,7 @@ function addColumn(table, column, def) {
 
 addColumn('users', 'email_verified', 'INTEGER NOT NULL DEFAULT 0');
 
-// Existing users are grandfathered in (FIXED QUOTES HERE)
+// THIS IS LINE 12 - MAKE SURE IT HAS SINGLE QUOTES 'now'
 db.prepare("UPDATE users SET email_verified = 1 WHERE created_at < datetime('now')").run();
 
 db.exec(`
