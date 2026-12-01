@@ -41,7 +41,6 @@ router.post('/', authRequired, async (req, res, next) => {
       return res.status(400).json({ error: 'Delivery address is required' });
     }
 
-    // Pull product info for each variant + validate stock
     const lookupVariant = db.prepare(
       `SELECT v.id AS variant_id, v.label, v.price, v.unit, v.stock_qty,
               p.id AS product_id, p.name AS product_name
@@ -135,7 +134,7 @@ router.post('/', authRequired, async (req, res, next) => {
         email: req.user.email,
         amount: total, // already in kobo
         reference,
-        callback_url: `${process.env.FRONTEND_URL?.split(',')[0] || 'http://localhost:5173'}/checkout/success`,
+        callback_url: `https://reeyacart-1.onrender.com/checkout/success`, // FIXED HERE
         metadata: { orderId, userId: req.user.id },
       },
       {
@@ -156,7 +155,6 @@ router.post('/', authRequired, async (req, res, next) => {
       total,
     });
   } catch (err) {
-    // Log Paystack error detail for debugging
     if (err.response?.data) console.error('Paystack init error:', err.response.data);
     next(err);
   }
@@ -175,12 +173,10 @@ router.get('/verify/:reference', authRequired, async (req, res, next) => {
     if (!order) return res.status(404).json({ error: 'Order not found' });
     if (order.user_id !== req.user.id) return res.status(403).json({ error: 'Not your order' });
 
-    // Already paid — return immediately
     if (order.payment_status === 'paid') {
       return res.json({ status: 'success', orderId: order.id });
     }
 
-    // Ask Paystack to verify
     const verifyRes = await axios.get(
       `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
       { headers: { Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}` } }
@@ -195,12 +191,10 @@ router.get('/verify/:reference', authRequired, async (req, res, next) => {
       return res.json({ status: 'failed', orderId: order.id, gatewayStatus: data.status });
     }
 
-    // Check amount matches (Paystack returns amount in kobo)
     if (Number(data.amount) < Number(order.total)) {
       return res.status(400).json({ error: 'Amount paid is less than order total' });
     }
 
-    // Mark paid + decrement stock in one transaction
     const confirmOrder = db.transaction(() => {
       db.prepare(
         `UPDATE orders
